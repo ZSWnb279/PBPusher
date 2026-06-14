@@ -1,0 +1,12 @@
+{
+    "id": "pb_pusher",
+    "version": "1.0.0",
+    "name": "PBPusher",
+    "description": "游戏内一键将 PrimeBackup 备份同步推送到远程 Git 仓库",
+    "author": "Magic",
+    "link": "https://github.com/ZSWnb279/PBPusher",
+    "entrypoint": "pb_pusher",
+    "dependencies": {
+        "mcdreforged": ">=2.0.0"
+    }
+}
