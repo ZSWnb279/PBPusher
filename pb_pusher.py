@@ -21,7 +21,6 @@ server_instance: PluginServerInterface = None
 builder = SimpleCommandBuilder()
 
 
-# 辅助函数：将字节大小转换为更易读的格式
 def format_size(bytes_size):
     for unit in ["B", "KB", "MB", "GB"]:
         if bytes_size < 1024.0:
@@ -30,7 +29,6 @@ def format_size(bytes_size):
     return f"{bytes_size:.2f} TB"
 
 
-# 核心业务：纯粹的 Git 推送逻辑
 def pure_git_push_logic(src: CommandSource):
     global config
     target_dir = config.pb_files_dir
@@ -162,14 +160,12 @@ def execute_git_push(src: CommandSource):
     pure_git_push_logic(src)
 
 
-# 4. 核心优化：跨插件事件处理器
 @new_thread("PBPusher_Event_Worker")
 def on_server_event(server: PluginServerInterface, event: PluginEvent, args: dict):
     # 允许匹配带有命名空间前缀或裸ID的各种奇葩格式 (包含 created 或 deleted 即可)
     if "prime_backup" in event.id and ("created" in event.id or "deleted" in event.id):
         action_type = "创建" if "created" in event.id else "删除"
 
-        # 🌟 强力日志：只要进来这一步，控制台必打印，用来Debug
         server.logger.info(
             f"§b[PBPusher] 成功捕获到 PrimeBackup 备份{action_type}事件 (ID: {event.id})，正在拉起上传线程..."
         )
@@ -208,7 +204,7 @@ def timer_worker():
             time.sleep(10)
 
 
-# 🌟 核心优化：延迟事件注册函数，防止在 MCDR 还没初始化完时死锁
+#  延迟事件注册函数，防止在 MCDR 还没初始化完时死锁
 def delay_register_listeners(server: PluginServerInterface):
     time.sleep(1.0)  # 稳稳地睡一秒，等全盘插件加载就位
     try:
